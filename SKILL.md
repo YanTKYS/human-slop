@@ -51,7 +51,7 @@ Input: one artifact. Optional: number of mistakes, subtlety, kinds, areas to tar
    - a consequence someone would care about;
    - evidence that gives it away, either in the artifact or in material the reviewer will have. A changed figure that nothing contradicts is not a fair test.
 
-   Keep mistakes independent, so that one does not hide or explain another. In code, do not plant security holes or destructive behaviour unless the user asked for that and the copy stays isolated.
+   Keep mistakes independent, so that one does not hide or explain another. Do not plant security holes or destructive behaviour, even on request; they are out of scope.
 3. **Write the copy to a separate location.** Keep the filename, format, encoding, line endings, and structure wherever possible. Change nothing else, including existing problems.
 4. **Write the answer key outside the folder the reviewer receives**, for example:
 
@@ -62,7 +62,7 @@ Input: one artifact. Optional: number of mistakes, subtlety, kinds, areas to tar
    └── answer-key.md       # keep this back
    ```
 
-5. **Check your work.** Compare the original with the copy: every difference must belong to a key entry, and every entry must match a difference. Confirm that the original is unchanged, for example by checksum, and that the copy still opens, parses, or builds unless breaking it was the point.
+5. **Check your work.** Compare the original with the copy: every difference must belong to a key entry, and every entry must match a difference. Confirm that the original is unchanged, for example by checksum, and that the copy still opens or parses unless breaking it was the point. Build or run code only in an isolated test environment you have permission to use. Otherwise check it statically and report the build or run as `Not run`.
 
 Answer key fields, per mistake:
 
