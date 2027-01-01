@@ -49,7 +49,9 @@ Input: one artifact. Optional: number of mistakes, subtlety, kinds, areas to tar
 2. **Choose the mistakes.** Each one needs:
    - a believable cause;
    - a consequence someone would care about;
-   - evidence that gives it away, either in the artifact or in material the reviewer will have. A changed figure that nothing contradicts is not a fair test.
+   - evidence that gives it away, either in the artifact or in material the reviewer will have. A mismatch that no rule or other content contradicts is not a fair test. For example, a contact department that differs from the issuing department is wrong only if something says they must be the same.
+
+   If judging a mistake depends on a rule the artifact does not state, such as what a column means, which values are allowed, whether IDs are unique, or how a total is calculated, give the reviewer that rule too. Take it from the user or the source material. If it is only your assumption, confirm it or choose another mistake.
 
    Keep mistakes independent, so that one does not hide or explain another. Do not plant security holes or destructive behaviour, even on request; they are out of scope.
 3. **Write the copy to a separate location.** Keep the filename, format, encoding, line endings, and structure wherever possible. Change nothing else, including existing problems.
@@ -58,11 +60,14 @@ Input: one artifact. Optional: number of mistakes, subtlety, kinds, areas to tar
    ```text
    human-slop-output/
    ├── review/
-   │   └── spec.md         # give the reviewer only this folder
+   │   ├── bookings.csv    # give the reviewer only this folder
+   │   └── rules.md        # only if the artifact does not state its rules
    └── answer-key.md       # keep this back
    ```
 
-5. **Check your work.** Compare the original with the copy: every difference must belong to a key entry, and every entry must match a difference. Confirm that the original is unchanged, for example by checksum, and that the copy still opens or parses unless breaking it was the point. Build or run code only in an isolated test environment you have permission to use. Otherwise check it statically and report the build or run as `Not run`.
+   Write the rules as general statements about the material. Include the ones that were not broken, and do not point to rows, values, or the number of mistakes.
+
+5. **Check your work.** Compare the original with the copy: every difference must belong to a key entry, and every entry must match a difference. Every expected finding must follow from the review material alone, and the original must not break the rules you supply, apart from problems listed as pre-existing. Confirm that the original is unchanged, for example by checksum, and that the copy still opens or parses unless breaking it was the point. Build or run code only in an isolated test environment you have permission to use. Otherwise check it statically and report the build or run as `Not run`.
 
 Answer key fields, per mistake:
 
@@ -78,6 +83,8 @@ Answer key fields, per mistake:
 List problems that were already in the original under a separate heading, **Pre-existing, not injected**, so they are never counted as planted. Note there that the copy is a test artifact and must not be used for real work.
 
 Keep the review copy free of hints: no markers, comments, telling filenames, tracked changes, or revealing metadata or commit messages. When you hand over, name the two locations and keep the answers out of your message unless the user asks for them, because that message may reach the reviewer.
+
+If you cannot write files, for example in a chat or an issue comment, send the review material, including any rules, as one output and keep the answer key for a separate one that the reviewer cannot see. Separate messages in the same thread are not enough: the review is not blind for anyone, human or AI, who can read the answers. If the two do end up together, say so. This is fine for a demonstration, or when the user explicitly asks to see the answers.
 
 ## Stress
 

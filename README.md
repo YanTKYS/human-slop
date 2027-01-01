@@ -36,6 +36,7 @@ From a fictional set of room booking rules:
 ```diff
 -Go-live: Friday, 2 April 2027
 +Go-live: Friday, 5 April 2027
+ Owner and contact for all questions: Community Centre Desk
 
 -A booking can be cancelled free of charge up to 2 days before the booking date.
 +A booking can be cancelled free of charge up to 3 days before the booking date.
@@ -51,11 +52,18 @@ The reviewer gets only the altered copy, not this diff. The answer key stays sep
 |---|---|---|
 | S1 | Missed update | 5 April 2027 is a Monday, and the appendix still says 2 April |
 | S2 | Contradiction | Under the 3-day rule, the example's 18 April cancellation is not free |
-| S3 | Copy-paste leftover | The desk differs from the owner named at the top |
+| S3 | Copy-paste leftover | The rules name the Community Centre Desk as the contact for all questions |
 
 The full key also records the exact location, the text before and after, and the cause and impact.
 
 ## Example: Inject into a CSV
+
+A CSV rarely explains itself, so the reviewer also gets its rules. They say what is correct without saying what was changed:
+
+- `booking_id` is unique to each booking.
+- `room` is the actual room name in every row.
+- `start` and `end` are on the same day, and `hours` is the time between them.
+- `attendees` is a whole number from 1 to 20.
 
 The altered copy still parses, with seven columns in every row:
 
@@ -105,7 +113,8 @@ Use human-slop alongside these, not in place of them.
 
 - **Use synthetic or masked material.** Keep real personal data, secrets, production systems, and live records out of it.
 - **Keep the altered copy out of real work.** It carries no visible warning, because a warning would tip off the reviewer. Delete it when the test is over.
-- **Give reviewers only the review folder.** The answer key, the chat that produced it, and the original all give the answers away.
+- **Give reviewers the rules, but not the answers.** They need the altered copy and any rules required to judge it. The answer key, the chat that produced it, and the original all give the answers away.
+- **Keep the answers out of shared threads.** If the copy and the answer key are in the same chat or issue, the review is not blind for anyone who can read it. That is fine for a demonstration. For a real test, pass the copy and its rules on separately, and give an AI reviewer a new session.
 - **Check the answer key yourself.** An agent wrote it, so it can contain slop too.
 - **Do not read too much into the results.** Catching three planted mistakes does not show that a review catches everything. This skill has not been benchmarked, and results vary by agent and model.
 
